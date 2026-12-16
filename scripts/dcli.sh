@@ -162,18 +162,14 @@ cmd_rebuild() {
     fi
 }
 
+# Create an Ubuntu devcontainer in the optional target directory or $FOLDER.
 cmd_init() {
-    local claude=false
-    local target=""
+    if [[ $# -gt 1 || "${1:-}" == -* ]]; then
+        echo "Usage: dcli init [directory]" >&2
+        return 1
+    fi
 
-    while [[ $# -gt 0 ]]; do
-        case "$1" in
-            --claude) claude=true; shift ;;
-            *) target="$1"; shift ;;
-        esac
-    done
-
-    target="${target:-$FOLDER}"
+    local target="${1:-$FOLDER}"
     local dir
 
     if [ -n "$CONFIG" ]; then
@@ -189,35 +185,17 @@ cmd_init() {
 
     mkdir -p "$dir"
 
-    if [ "$claude" = true ]; then
-        cat > "$dir/Dockerfile" <<'DFEOF'
+    cat > "$dir/Dockerfile" <<'DFEOF'
 FROM mcr.microsoft.com/devcontainers/base:ubuntu
 RUN usermod -l user -d /home/user -m vscode && groupmod -n user vscode
 DFEOF
-        cat > "$dir/devcontainer.json" <<'DCEOF'
-{
-  "name": "${localWorkspaceFolderBasename}",
-  "build": { "dockerfile": "Dockerfile" },
-  "remoteUser": "user",
-  "mounts": [
-    "source=${localEnv:HOME}/.claude,target=/home/user/.claude,type=bind,consistency=cached",
-    "source=${localEnv:HOME}/.ganglia,target=/home/user/.ganglia,type=bind,consistency=cached"
-  ]
-}
-DCEOF
-    else
-        cat > "$dir/Dockerfile" <<'DFEOF'
-FROM mcr.microsoft.com/devcontainers/base:ubuntu
-RUN usermod -l user -d /home/user -m vscode && groupmod -n user vscode
-DFEOF
-        cat > "$dir/devcontainer.json" <<'DCEOF'
+    cat > "$dir/devcontainer.json" <<'DCEOF'
 {
   "name": "${localWorkspaceFolderBasename}",
   "build": { "dockerfile": "Dockerfile" },
   "remoteUser": "user"
 }
 DCEOF
-    fi
 
     echo "Created $dir/devcontainer.json"
 }
@@ -234,8 +212,7 @@ Commands:
   ssh       Connect to devcontainer (interactive shell)
   exec      Run command in devcontainer
   ls        List running devcontainers
-  init      Create .devcontainer/devcontainer.json (Ubuntu)
-              --claude  Mount ~/.claude and ~/.ganglia into container
+  init [directory]   Create .devcontainer/devcontainer.json (Ubuntu)
   rebuild   Rebuild devcontainer
 
 Options:

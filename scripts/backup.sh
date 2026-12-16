@@ -23,8 +23,6 @@ BACKUP_DIRS=(
   "Projects"
   "Scripts"
   "Pictures"
-  ".ganglia"
-  ".claude"
   ".config"
   ".vscode"
 )
