@@ -1,4 +1,19 @@
 [
+  // Select tabs in the active pane, from left to right.
+  {"key": "cmd+1", "command": "workbench.action.openEditorAtIndex1"},
+  {"key": "cmd+2", "command": "workbench.action.openEditorAtIndex2"},
+  {"key": "cmd+3", "command": "workbench.action.openEditorAtIndex3"},
+  {"key": "cmd+4", "command": "workbench.action.openEditorAtIndex4"},
+  {"key": "cmd+5", "command": "workbench.action.openEditorAtIndex5"},
+  {"key": "cmd+6", "command": "workbench.action.openEditorAtIndex6"},
+  {"key": "cmd+7", "command": "workbench.action.openEditorAtIndex7"},
+  {"key": "cmd+8", "command": "workbench.action.openEditorAtIndex8"},
+  {"key": "cmd+9", "command": "workbench.action.openEditorAtIndex9"},
+
+  // Cycle through tabs without the picker.
+  {"key": "ctrl+tab", "command": "workbench.action.nextEditorInGroup"},
+  {"key": "ctrl+shift+tab", "command": "workbench.action.previousEditorInGroup"},
+
   // --- Panes ---
   // Press Cmd+K, release it, then the action key.
   // Reserve Cmd+K for chords in the terminal; leave Ctrl+B available to tmux.
@@ -24,6 +39,12 @@
     "key": "cmd+k up",
     "command": "workbench.action.navigateUp",
   },
+
+  // Focus panes with Vim directions after releasing Cmd+K.
+  {"key": "cmd+k h", "command": "workbench.action.navigateLeft"},
+  {"key": "cmd+k j", "command": "workbench.action.navigateDown"},
+  {"key": "cmd+k k", "command": "workbench.action.navigateUp"},
+  {"key": "cmd+k l", "command": "workbench.action.navigateRight"},
 
   // Move editor
   {
