@@ -14,13 +14,48 @@
   {"key": "ctrl+tab", "command": "workbench.action.nextEditorInGroup"},
   {"key": "ctrl+shift+tab", "command": "workbench.action.previousEditorInGroup"},
 
+  // Markdown formatting
+  {
+    "key": "cmd+b",
+    "command": "editor.action.insertSnippet",
+    "when": "editorTextFocus && editorLangId == markdown && !editorReadonly",
+    "args": {
+      "snippet": "**$TM_SELECTED_TEXT$0**"
+    }
+  },
+  {
+    "key": "cmd+i",
+    "command": "editor.action.insertSnippet",
+    "when": "editorTextFocus && editorLangId == markdown && !editorReadonly",
+    "args": {
+      "snippet": "*$TM_SELECTED_TEXT$0*"
+    }
+  },
+
   // --- Panes ---
+  // Focus panes with Cmd+Option and split with Shift.
+  {"key": "cmd+alt+left", "command": "workbench.action.navigateLeft"},
+  {"key": "cmd+alt+right", "command": "workbench.action.navigateRight"},
+  {"key": "cmd+alt+up", "command": "workbench.action.navigateUp"},
+  {"key": "cmd+alt+down", "command": "workbench.action.navigateDown"},
+  {"key": "cmd+alt+shift+left", "command": "workbench.action.splitEditorLeft", "when": "!terminalFocus"},
+  {"key": "cmd+alt+shift+right", "command": "workbench.action.splitEditorRight", "when": "!terminalFocus"},
+  {"key": "cmd+alt+shift+up", "command": "workbench.action.splitEditorUp", "when": "!terminalFocus"},
+  {"key": "cmd+alt+shift+down", "command": "workbench.action.splitEditorDown", "when": "!terminalFocus"},
+
+  // Add cursors in any Vim mode.
+  {"key": "ctrl+cmd+up", "command": "editor.action.insertCursorAbove", "when": "editorTextFocus && !inDebugRepl"},
+  {"key": "ctrl+cmd+down", "command": "editor.action.insertCursorBelow", "when": "editorTextFocus && !inDebugRepl"},
+
   // Press Cmd+K, release it, then the action key.
   // Reserve Cmd+K for chords in the terminal; leave Ctrl+B available to tmux.
   {
     "key": "cmd+k",
     "command": "-workbench.action.terminal.clear"
   },
+
+  {"key": "cmd+k b", "command": "workbench.action.toggleSidebarVisibility"},
+  {"key": "cmd+k shift+b", "command": "workbench.action.toggleAuxiliaryBar"},
 
   // Focus (overrides VS Code's Cmd+K, arrow group-move shortcuts)
   {

@@ -1,0 +1,14 @@
+{
+  "Insert Current Date": {
+    "prefix": ";d",
+    "body": "$CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE"
+  },
+  "Insert Current Time": {
+    "prefix": ";t",
+    "body": "$CURRENT_HOUR:$CURRENT_MINUTE"
+  },
+  "Insert Current Date and Time": {
+    "prefix": ";now",
+    "body": "$CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE $CURRENT_HOUR:$CURRENT_MINUTE"
+  }
+}

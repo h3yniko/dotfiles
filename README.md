@@ -21,6 +21,11 @@ ln -sfn "$PWD/ghostty/config" "$HOME/Library/Application Support/com.mitchellh.g
 mkdir -p "$HOME/Library/Application Support/Code/User"
 ln -sfn "$PWD/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
 ln -sfn "$PWD/vscode/keybindings.json" "$HOME/Library/Application Support/Code/User/keybindings.json"
+snippets="$HOME/Library/Application Support/Code/User/snippets"
+# Keep existing snippets intact. Merge nonempty directories manually.
+if [ ! -e "$snippets" ] || rmdir "$snippets" 2>/dev/null; then
+  ln -s "$PWD/vscode/snippets" "$snippets"
+fi
 
 # pi
 mkdir -p "$HOME/.pi/agent/extensions"
